@@ -1,0 +1,101 @@
+/*--------------------------------------------------------------
+# About
+--------------------------------------------------------------*/
+.about .section-title h3 {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: #302e4d;
+}
+
+.about .section-title p {
+    font-size: 14.5px;
+    line-height: 25px;
+    color: #504e70;
+}
+
+/*--------------------------------------------------------------
+# Info Personal
+--------------------------------------------------------------*/
+.info-item{
+    /*background: blue;*/
+    -ms-flex: 0 0 50%;
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.info-item p{
+    font-weight: 700;
+    padding: 10px 0;
+    font-size: 14.5px;
+    color: #302e4d;
+    margin: 0;
+    border-bottom: 1px solid #e8dfec;
+}
+
+.info-item p span{
+    font-weight: 400;
+    color: #504e70;
+    margin-left: 4px;
+    display: inline-block;
+}
+
+.buttons{
+    margin: 40px 0;
+    margin-right: 15px;
+}
+
+.buttons .btn{
+    background-color: #149DDD;
+    color: #fff;
+    padding: 10px 18px;
+}
+
+/*--------------------------------------------------------------
+# Skills
+--------------------------------------------------------------*/
+.progress {
+    height: 60px;
+    display: block;
+    background: none;
+    border-radius: 0;
+  }
+  
+  .progress .skill {
+    padding: 0;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    display: block;
+    font-weight: 600;
+  }
+  
+  .progress .skill .val {
+    float: right;
+    font-style: normal;
+  }
+  
+  .progress-bar-wrap {
+    background: #dce8f8;
+    height: 7px;
+    border-radius: 4px;
+  }
+  
+  .progress-bar {
+    width: 1px;
+    height: 7px;
+    transition: 0.9s;
+    background-color: #149DDD;
+    border-radius: 4px;
+  }
+
+/*--------------------------------------------------------------
+# MEDIA
+--------------------------------------------------------------*/
+
+@media (max-width:990px){
+    .info-item p span{
+        display: block;
+        margin-left: 0;
+    }
+}
+  

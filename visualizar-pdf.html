@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Documentos || Jean Paul Sinticala Caceres</title>
+
+        <!-- Logo superior -->
+        <link rel="icon" href="img/icono.ico">
+
+        <!------- CUSTOM CSS FILE LINK ------------->
+        <link rel="stylesheet" href="css/pdf.css">
+
+        <!-- Quitar anuncio -->
+    	<style>
+        	#ultimo + div{
+            		visibility: hidden;
+        	}
+    	</style>
+    </head>
+    <body>
+        <main>  
+            <object id="visor" class="pdfview" type="application/pdf" data=""></object>
+        </main>
+
+        <!-- SCRIPT PARA CARGAR EL PDF DINÁMICAMENTE -->
+        <script>
+            // 1. Lee la URL para buscar qué archivo solicitaste
+            const parametros = new URLSearchParams(window.location.search);
+            const archivoPDF = parametros.get('file');
+
+            // 2. Busca la etiqueta object
+            const visor = document.getElementById('visor');
+
+            // 3. Si se envió un archivo por la URL, lo carga. Si no, carga tu CV por defecto.
+            if (archivoPDF) {
+                visor.setAttribute('data', archivoPDF);
+            } else {
+                visor.setAttribute('data', 'document/CV.pdf');
+            }
+        </script>
+    </body>
+</html>

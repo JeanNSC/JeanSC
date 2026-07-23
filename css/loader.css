@@ -1,0 +1,71 @@
+/* =========================================
+   PANTALLA DE CARGA (LOADER) - SPINNER FADE
+========================================= */
+#pantalla-carga {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.5s ease;
+}
+
+/* Contenedor del spinner */
+.spinner-fade {
+    display: inline-block;
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+/* Base de los 12 palitos y su animación de transparencia */
+.spinner-fade div {
+    transform-origin: 40px 40px;
+    animation: fade-estela 1.2s linear infinite;
+}
+
+/* Diseño de cada palito */
+.spinner-fade div::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 36px;
+    width: 7px;         /* Grosor del palito */
+    height: 20px;       /* Largo del palito */
+    border-radius: 10px;
+    background: #149DDD; /* Tu color celeste principal */
+}
+
+/* =========================================
+   ANIMACIÓN DE ESTELA (FADE)
+========================================= */
+@keyframes fade-estela {
+    0% { opacity: 1; }      /* Totalmente visible */
+    100% { opacity: 0.15; } /* Casi transparente */
+}
+
+/* Posiciones (grados) y retrasos (delay) matemáticos */
+.spinner-fade div:nth-child(1) { transform: rotate(0deg); animation-delay: -1.1s; }
+.spinner-fade div:nth-child(2) { transform: rotate(30deg); animation-delay: -1.0s; }
+.spinner-fade div:nth-child(3) { transform: rotate(60deg); animation-delay: -0.9s; }
+.spinner-fade div:nth-child(4) { transform: rotate(90deg); animation-delay: -0.8s; }
+.spinner-fade div:nth-child(5) { transform: rotate(120deg); animation-delay: -0.7s; }
+.spinner-fade div:nth-child(6) { transform: rotate(150deg); animation-delay: -0.6s; }
+.spinner-fade div:nth-child(7) { transform: rotate(180deg); animation-delay: -0.5s; }
+.spinner-fade div:nth-child(8) { transform: rotate(210deg); animation-delay: -0.4s; }
+.spinner-fade div:nth-child(9) { transform: rotate(240deg); animation-delay: -0.3s; }
+.spinner-fade div:nth-child(10) { transform: rotate(270deg); animation-delay: -0.2s; }
+.spinner-fade div:nth-child(11) { transform: rotate(300deg); animation-delay: -0.1s; }
+.spinner-fade div:nth-child(12) { transform: rotate(330deg); animation-delay: 0s; }
+
+/* Clase para ocultar suavemente al terminar */
+.oculto {
+    opacity: 0;
+    pointer-events: none;
+}

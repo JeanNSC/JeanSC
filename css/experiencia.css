@@ -1,0 +1,209 @@
+/*--------------------------------------------------------------
+# Experiencia laboral
+--------------------------------------------------------------*/
+.about-content .experiencia-laboral{
+    -ms-flex: 0 0 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+/*--------------------------------------------------------------
+# Experiencia laboral (Línea de tiempo alterna / Zig-Zag con Puntos)
+--------------------------------------------------------------*/
+.about-content .experiencia-laboral {
+    -ms-flex: 0 0 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+/* Contenedor principal de la línea */
+.experiencia-timeline {
+    position: relative;
+    width: 100%;
+    margin-top: 40px;
+    padding-bottom: 20px;
+}
+
+/* La línea vertical exactamente al centro */
+.experiencia-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #149ddd;
+    transform: translateX(-50%);
+}
+
+/* Limpiar floats para evitar que los elementos se superpongan */
+.experiencia-timeline::after {
+    content: '';
+    display: table;
+    clear: both;
+}
+
+/* Cada bloque de trabajo (Ocupa la mitad de la pantalla) */
+.experiencia-item {
+    position: relative;
+    width: 50%;
+    margin-bottom: 30px;
+}
+
+/* -------------------------------------------
+   TRABAJOS A LA IZQUIERDA (Impares: 1, 3, 5) 
+---------------------------------------------*/
+.experiencia-item:nth-child(odd) {
+    float: left;
+    clear: both;
+    text-align: right;
+    padding-right: 40px;
+}
+
+/* Posición del punto azul para los de la izquierda */
+.experiencia-item:nth-child(odd) .circle-dot {
+    right: -9px;
+    left: auto;
+}
+
+/* -------------------------------------------
+   TRABAJOS A LA DERECHA (Pares: 2, 4, 6) 
+---------------------------------------------*/
+.experiencia-item:nth-child(even) {
+    float: right;
+    clear: both;
+    text-align: left;
+    padding-left: 40px;
+}
+
+/* Posición del punto azul para los de la derecha */
+.experiencia-item:nth-child(even) .circle-dot {
+    left: -9px;
+    right: auto;
+}
+
+/* Diseño del punto azul central (Ancla) */
+.experiencia-timeline .circle-dot {
+    position: absolute;
+    top: 5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f5f8fd;
+    border: 4px solid #149ddd;
+    z-index: 1;
+}
+
+/* Tipografía general */
+.experiencia-timeline .timeline-date {
+    font-size: 14px;
+    font-weight: 700;
+    color: #149ddd;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.experiencia-timeline .timeline-title {
+    font-weight: 700;
+    font-size: 20px;
+    color: #302e4d;
+    margin-bottom: 5px;
+}
+
+.experiencia-timeline .timeline-text {
+    font-size: 15px;
+    color: #504e70;
+    margin-bottom: 8px;
+}
+
+.experiencia-timeline .timeline-text strong {
+    color: #173b6c;
+}
+
+/* -------------------------------------------
+   ESTILOS PARA LA LISTA DE FUNCIONES (VIÑETAS)
+---------------------------------------------*/
+.experiencia-timeline .timeline-list {
+    list-style: none; /* Quitamos las viñetas por defecto */
+    padding: 0;
+    margin: 0;
+}
+
+.experiencia-timeline .timeline-list li {
+    font-size: 14px;
+    line-height: 24px;
+    color: #504e70;
+    margin-bottom: 6px;
+    position: relative;
+}
+
+/* Puntos para los trabajos a la IZQUIERDA (Alineados a la derecha) */
+.experiencia-item:nth-child(odd) .timeline-list li {
+    padding-right: 15px;
+}
+.experiencia-item:nth-child(odd) .timeline-list li::after {
+    content: "•";
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #149ddd;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Puntos para los trabajos a la DERECHA (Alineados a la izquierda) */
+.experiencia-item:nth-child(even) .timeline-list li {
+    padding-left: 15px;
+}
+.experiencia-item:nth-child(even) .timeline-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #149ddd;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* -------------------------------------------
+   RESPONSIVE (Para celulares y tablets)
+---------------------------------------------*/
+@media (max-width: 768px) {
+    .experiencia-timeline::before {
+        left: 10px;
+        transform: translateX(0);
+    }
+    
+    .experiencia-item {
+        width: 100%;
+        float: none !important;
+        clear: none !important;
+        text-align: left !important;
+        padding-left: 40px !important;
+        padding-right: 0 !important;
+        margin-bottom: 40px;
+    }
+    
+    .experiencia-item .circle-dot {
+        left: 1px !important;
+        right: auto !important;
+    }
+
+    /* En celular, todas las viñetas van a la izquierda */
+    .experiencia-item:nth-child(odd) .timeline-list li {
+        padding-right: 0;
+        padding-left: 15px;
+    }
+    .experiencia-item:nth-child(odd) .timeline-list li::after {
+        content: none; /* Quitamos el punto de la derecha */
+    }
+    .experiencia-item:nth-child(odd) .timeline-list li::before {
+        content: "•"; /* Ponemos el punto a la izquierda */
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #149ddd;
+        font-weight: bold;
+        font-size: 18px;
+    }
+}
